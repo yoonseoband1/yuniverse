@@ -2,18 +2,16 @@
   "entries": [
     {
       "id": "1",
-      "title": "헤드셋 끼고 멍때리기",
       "date": "2026.12.11",
-      "image": "cover.gif",
-      "body": "연핑크 방에 불 켜두고 음악만 틀어둔 날."
+      "title": "정원에 바람이 분 날",
+      "body": "꽃잎 몇 장이 분수 위로 떨어졌다. 조용히 기록만 남겨둔다."
     }
   ],
   "awards": [
     {
       "id": "a1",
-      "year": "2026",
-      "title": "Best Headphones Pose",
-      "body": "아무 생각 없이 턴테이블 앞에 앉아 있던 펭구에게 수여."
+      "title": "Garden Breeze Award",
+      "body": "아무것도 안 했는데 풍경이 다 해준 날에 수여."
     }
   ]
 }
