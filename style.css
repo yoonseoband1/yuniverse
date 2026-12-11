@@ -1,121 +1,212 @@
 :root {
-  --pink: #f8e5ea;
-  --pink-2: #efd0d8;
-  --ink: #2c1b20;
-  --ink-soft: #7c5c65;
-  --line: rgba(44, 27, 32, 0.18);
-  --rose: #bf5c78;
+  --bg: #f6e7ec;
+  --paper: rgba(252, 247, 244, 0.86);
+  --ink: #243044;
+  --soft: #5d6b5d;
+  --rose: #cf7d93;
+  --gold: #b88b4a;
+  --line: rgba(36, 48, 68, 0.18);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--pink);
+  min-height: 100dvh;
   color: var(--ink);
-  font-family: "Pretendard", -apple-system, sans-serif;
+  font-family: "Pretendard", sans-serif;
+  background: var(--bg);
+  overflow-x: hidden;
 }
 
-/* 표지 잠금 화면: 눌러야 들어감 */
-.intro-curtain {
+.hidden { display: none !important; }
+
+/* 나무/정원이 살랑이는 배경 */
+.garden-bg {
+  position: fixed;
+  inset: -4%;
+  z-index: -2;
+  background:
+    linear-gradient(to bottom, rgba(246, 231, 236, 0.52), rgba(246, 239, 233, 0.88)),
+    url("palace.jpg") center top / cover no-repeat;
+  animation: breezeSway 14s ease-in-out infinite alternate;
+  transform-origin: center top;
+}
+
+@keyframes breezeSway {
+  0% { transform: scale(1.03) translate3d(-0.8%, 0, 0) rotate(-0.35deg); }
+  50% { transform: scale(1.055) translate3d(0.6%, -0.5%, 0) rotate(0.25deg); }
+  100% { transform: scale(1.04) translate3d(1%, 0.4%, 0) rotate(0.45deg); }
+}
+
+/* 휘날리는 꽃잎 레이어 */
+.petals-canvas {
   position: fixed;
   inset: 0;
-  z-index: 50;
-  background: radial-gradient(circle at top, #fceef2, var(--pink-2));
-  display: grid;
-  place-items: center;
-  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-.intro-curtain.done {
-  opacity: 0;
-  transform: scale(1.04);
+  z-index: 2;
   pointer-events: none;
 }
-.intro-inner {
+
+/* 진입 모션 */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: grid;
-  gap: 14px;
-  justify-items: center;
+  place-items: center;
+  background:
+    linear-gradient(rgba(246, 231, 236, 0.58), rgba(246, 239, 233, 0.78)),
+    url("palace.jpg") center / cover;
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.intro-mark {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 3rem;
-  letter-spacing: 0.06em;
-  transform: rotate(-3deg);
+.gate.open {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
 }
-.intro-sub {
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  border-bottom: 1px dashed var(--line);
-  padding-bottom: 4px;
+.gate-card {
+  width: min(340px, 88vw);
+  padding: 26px 22px;
+  background: var(--paper);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  outline: 5px solid rgba(252, 247, 244, 0.55);
+  text-align: center;
+}
+.gate-tag {
+  margin: 0 0 6px;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+.gate-title {
+  margin: 0 0 18px;
+  font-family: "Nanum Pen Script", cursive;
+  font-size: 2.3rem;
+  font-weight: 400;
+}
+.enter-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fdf8f5;
+  cursor: pointer;
 }
 
-/* 헤더: 삐뚤빼뚤한 수기 느낌 */
-.site-header {
+/* 상단 */
+.bar {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
-  background: rgba(248, 229, 234, 0.88);
+  padding: 12px 18px;
+  background: rgba(246, 239, 233, 0.82);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.brand {
+.logo {
   text-decoration: none;
   color: var(--ink);
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 1.6rem;
-  transform: rotate(-2deg);
+  font-family: "Caveat", cursive;
+  font-size: 1.9rem;
+  font-weight: 700;
 }
-.nav { display: flex; gap: 14px; align-items: center; }
-.nav-link {
-  text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
+.tabs { display: flex; gap: 8px; align-items: center; }
+.tab, .tab-login {
+  border: 1px solid transparent;
+  background: none;
+  color: var(--soft);
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
 }
-.nav-link.active {
-  color: var(--rose);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.tab.is-on {
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--rose);
+}
+.tab-login {
+  border-radius: 999px;
+  border-color: var(--line);
+  color: var(--ink);
 }
 
-/* 표지 사진: 마스킹테이프 붙인 느낌 */
-.cover-frame {
-  background: #fff9fa;
-  padding: 12px 12px 26px;
+.stage { position: relative; z-index: 3; max-width: 660px; margin: 0 auto; padding: 28px 18px 100px; }
+.page { display: none; }
+.page.is-on { display: block; animation: pop 0.45s ease; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-note, .memo, .trophy {
+  background: var(--paper);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--line);
-  transform: rotate(-1.2deg);
-  box-shadow: 0 10px 24px rgba(44, 27, 32, 0.06);
 }
-.cover-frame img {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-  display: block;
+.hero-note { padding: 18px; margin-bottom: 22px; }
+.stamp {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
 }
+.hand-title {
+  margin: 8px 0 2px;
+  font-family: "Nanum Pen Script", cursive;
+  font-size: 2.1rem;
+  line-height: 1.1;
+}
+.hand-sub { margin: 0; color: var(--soft); font-size: 0.9rem; }
 
-/* 글 목록: 줄노트처럼 담백하게 */
-.entry {
-  padding: 22px 4px;
-  border-bottom: 1px dashed var(--line);
-}
-.entry:nth-child(even) .entry-title {
-  transform: rotate(-0.6deg);
-}
-.entry-title {
-  font-size: 1.2rem;
-  margin: 6px 0 10px;
-}
+.feed, .awards { display: grid; gap: 16px; }
+.memo { padding: 18px; }
+.memo-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--soft); }
+.memo-title { margin: 8px 0 6px; font-size: 1.1rem; }
+.memo-body { margin: 0; line-height: 1.7; white-space: pre-line; }
 
-/* awards 카드 */
-.award-card {
-  background: #fff9fa;
+.awards-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.back-btn {
   border: 1px solid var(--line);
-  border-left: 4px solid var(--rose);
-  padding: 16px 18px;
+  background: var(--paper);
+  padding: 6px 12px;
+  cursor: pointer;
 }
+.trophy { padding: 18px; border-left: 4px solid var(--gold); }
+.trophy-title { margin: 4px 0; font-family: "Caveat", cursive; font-size: 1.7rem; }
+
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 15;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fdf8f5;
+  cursor: pointer;
+}
+
+.modal {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0;
+  width: min(380px, 90vw);
+}
+.modal::backdrop { background: rgba(36, 48, 68, 0.35); }
+.modal-box { display: grid; gap: 10px; padding: 18px; }
+.modal-box input, .modal-box textarea, .modal-box select {
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: inherit;
+}
+.modal-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.btn-main { background: var(--ink); color: #fdf8f5; border: none; padding: 9px 16px; cursor: pointer; }
+.btn-sub { background: transparent; border: 1px solid var(--line); padding: 9px 14px; cursor: pointer; }
+.modal-desc, .msg { margin: 0; font-size: 0.82rem; color: var(--soft); }
+.del-btn { margin-top: 10px; border: 1px solid var(--line); background: none; color: var(--rose); padding: 4px 10px; font-size: 0.78rem; cursor: pointer; }
