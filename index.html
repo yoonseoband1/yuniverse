@@ -6,57 +6,106 @@
   <title>YUNIVERSE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nanum+Pen+Script&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nanum+Pen+Script&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="garden-bg" aria-hidden="true"></div>
   <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
 
+  <!-- 진입 모션 -->
   <div id="gate" class="gate">
     <div class="gate-card">
-      <p class="gate-tag">YUNIVERSE GARDEN</p>
-      <h1 class="gate-title">수채화 정원 입장</h1>
-      <button id="enterBtn" class="enter-btn" type="button">open gate ↗</button>
+      <p class="gate-tag">YUNIVERSE PALACE</p>
+      <h1 class="gate-title">정원의 문을 열다</h1>
+      <button id="enterBtn" class="enter-btn" type="button">enter palace ↗</button>
     </div>
   </div>
 
+  <!-- 상단 5개 방 메뉴 + 로그인 -->
   <header class="bar">
-    <a href="#home" class="logo" data-go="home">yuniverse</a>
-    <nav class="tabs">
-      <button type="button" class="tab is-on" data-go="home">garden</button>
-      <button type="button" class="tab" data-go="awards">awards</button>
+    <div class="bar-top">
+      <a href="#history" class="logo" data-go="history">yuniverse</a>
       <button type="button" id="loginBtn" class="tab-login">login</button>
+    </div>
+    <nav class="tabs" aria-label="메뉴">
+      <button type="button" class="tab is-on" data-go="history">나의 역사</button>
+      <button type="button" class="tab" data-go="turtle">거북이</button>
+      <button type="button" class="tab" data-go="awards">수상내역</button>
+      <button type="button" class="tab" data-go="hobby">요즘 취미</button>
+      <button type="button" class="tab" data-go="who">나는 어떤 사람인가</button>
     </nav>
   </header>
 
   <main class="stage">
-    <section id="page-home" class="page is-on">
-      <div class="hero-note">
-        <span class="stamp">visitor mode</span>
-        <h1 class="hand-title">바람 부는 연핑크 궁전 정원</h1>
-        <p class="hand-sub">구경만 가능. 수정은 나만.</p>
+    <!-- 1. 나의 역사 -->
+    <section id="page-history" class="page is-on">
+      <div class="section-head">
+        <span class="badge">CHRONICLE</span>
+        <h1 class="hand-title">나의 역사</h1>
+        <p class="hand-sub">지나온 시간과 굵직한 장면들</p>
       </div>
-      <div id="feed" class="feed"></div>
+      <div id="list-history" class="timeline"></div>
     </section>
 
-    <section id="page-awards" class="page">
-      <div class="awards-head">
-        <button type="button" class="back-btn" data-go="home">← garden</button>
-        <h2 class="hand-title">awards</h2>
+    <!-- 2. 거북이 -->
+    <section id="page-turtle" class="page">
+      <div class="section-head">
+        <span class="badge">TURTLE LOG</span>
+        <h1 class="hand-title">거북이</h1>
+        <p class="hand-sub">느긋하고 단단한 작은 친구의 기록</p>
       </div>
-      <div id="awards" class="awards"></div>
+      <div id="list-turtle" class="feed"></div>
+    </section>
+
+    <!-- 3. 수상내역 -->
+    <section id="page-awards" class="page">
+      <div class="section-head">
+        <span class="badge">HALL OF FAME</span>
+        <h1 class="hand-title">수상내역</h1>
+        <p class="hand-sub">크고 작은 성취와 나만의 시상식</p>
+      </div>
+      <div id="list-awards" class="awards"></div>
+    </section>
+
+    <!-- 4. 요즘 취미 -->
+    <section id="page-hobby" class="page">
+      <div class="section-head">
+        <span class="badge">CURRENTLY INTO</span>
+        <h1 class="hand-title">요즘 취미</h1>
+        <p class="hand-sub">요즘 마음을 빼앗긴 것들</p>
+      </div>
+      <div id="list-hobby" class="feed"></div>
+    </section>
+
+    <!-- 5. 나는 어떤 사람인가 + 방문자 코멘트 -->
+    <section id="page-who" class="page">
+      <div class="section-head">
+        <span class="badge">WHO AM I</span>
+        <h1 class="hand-title">나는 어떤 사람인가</h1>
+        <p id="whoBio" class="who-bio"></p>
+      </div>
+
+      <form id="commentForm" class="comment-form">
+        <h3>방문자 한마디 남기기</h3>
+        <input type="text" id="commentAuthor" placeholder="이름 또는 닉네임" required maxlength="20" />
+        <textarea id="commentText" rows="2" placeholder="내가 본 너는 어떤 사람인지 적어주세요..." required maxlength="300"></textarea>
+        <button type="submit" class="btn-main">코멘트 남기기</button>
+      </form>
+
+      <div id="list-comments" class="comments-list"></div>
     </section>
   </main>
 
-  <button id="writeBtn" class="fab hidden" type="button">+ 쓰기</button>
+  <button id="writeBtn" class="fab hidden" type="button">+ 기록 추가</button>
 
+  <!-- 관리자 로그인 모달 -->
   <dialog id="loginModal" class="modal">
     <form method="dialog" id="loginForm" class="modal-box">
       <h3>owner login</h3>
       <p class="modal-desc">암호를 넣으면 글쓰기·삭제가 열려요.</p>
       <input type="password" id="passInput" placeholder="passcode" required />
-      <input type="password" id="patInput" placeholder="GitHub PAT (선택: 전체 반영용)" />
+      <input type="password" id="patInput" placeholder="GitHub PAT (전체 반영용)" />
       <div class="modal-row">
         <button type="button" id="closeLogin" class="btn-sub">닫기</button>
         <button type="submit" class="btn-main">입장</button>
@@ -64,15 +113,20 @@
     </form>
   </dialog>
 
+  <!-- 관리자 글쓰기 모달 -->
   <dialog id="writeModal" class="modal">
     <form id="writeForm" class="modal-box">
-      <h3>새 조각 남기기</h3>
+      <h3>새 기록 남기기</h3>
       <select id="kindInput">
-        <option value="entry">garden 메모</option>
-        <option value="award">award 상장</option>
+        <option value="history">나의 역사</option>
+        <option value="turtle">거북이</option>
+        <option value="awards">수상내역</option>
+        <option value="hobby">요즘 취미</option>
+        <option value="whoBio">나는 어떤 사람인가 (소개글 수정)</option>
       </select>
-      <input type="text" id="titleInput" placeholder="제목 / 상 이름" required />
-      <textarea id="bodyInput" rows="3" placeholder="한두 줄 메모..." required></textarea>
+      <input type="text" id="dateInput" placeholder="연도 또는 날짜 (예: 2026.12.11)" />
+      <input type="text" id="titleInput" placeholder="제목 / 상 이름 (소개글 수정 시 생략 가능)" />
+      <textarea id="bodyInput" rows="4" placeholder="내용을 입력하세요..." required></textarea>
       <div class="modal-row">
         <button type="button" id="closeWrite" class="btn-sub">취소</button>
         <button type="submit" class="btn-main">저장</button>
