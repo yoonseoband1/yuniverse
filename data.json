@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "1",
+      "title": "헤드셋 끼고 멍때리기",
+      "date": "2026.12.11",
+      "image": "cover.gif",
+      "body": "연핑크 방에 불 켜두고 음악만 틀어둔 날."
+    }
+  ],
+  "awards": [
+    {
+      "id": "a1",
+      "year": "2026",
+      "title": "Best Headphones Pose",
+      "body": "아무 생각 없이 턴테이블 앞에 앉아 있던 펭구에게 수여."
+    }
+  ]
+}
