@@ -4,131 +4,86 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>YUNIVERSE</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+KR:wght@400;600&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nanum+Pen+Script&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
-    <div class="intro-inner">
-      <span class="intro-mark">YUNIVERSE</span>
-      <span class="intro-sub">pink tape loading</span>
+  <!-- 진입 모션: 눌러야 열리는 티켓 표지 -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <img src="cover.gif" alt="핑구 표지" class="gate-gif" />
+      <p class="gate-tag">YUNIVERSE PASS</p>
+      <button id="enterBtn" class="enter-btn" type="button">tap to open ↗</button>
     </div>
   </div>
 
-  <div class="paper-grain" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a href="#home" class="brand" data-route="home">yuniverse</a>
-    <nav class="nav">
-      <a href="#home" class="nav-link active" data-route="home">notes</a>
-      <a href="#awards" class="nav-link" data-route="awards">awards</a>
-      <button id="authTrigger" class="ghost-btn" type="button">owner</button>
+  <header class="bar">
+    <a href="#home" class="logo" data-go="home">yuniverse</a>
+    <nav class="tabs">
+      <button type="button" class="tab is-on" data-go="home">room</button>
+      <button type="button" class="tab" data-go="awards">awards</button>
+      <button type="button" id="loginBtn" class="tab-login">login</button>
     </nav>
   </header>
 
-  <main id="app" class="container">
-    <section id="view-home" class="view active">
-      <section class="cover reveal">
-        <div class="cover-frame">
-          <img id="coverImg" src="cover.gif" alt="헤드셋을 낀 펭귄 표지" />
-          <span class="tape">issue 01</span>
+  <main class="stage">
+    <!-- 메인 방 -->
+    <section id="page-home" class="page is-on">
+      <div class="hero-note">
+        <img src="cover.gif" alt="핑구" class="mini-gif" />
+        <div>
+          <span class="stamp">visitor mode</span>
+          <h1 class="hand-title">내 맘대로 연핑크 아지트</h1>
+          <p class="hand-sub">구경만 가능. 수정은 나만.</p>
         </div>
-        <div class="cover-meta">
-          <p class="eyebrow">personal archive</p>
-          <h1 id="siteTitle">my little pink room</h1>
-          <p id="siteBio" class="bio">조용히 기록하는 조각들. 아무도 안 재촉하는 나만의 방.</p>
-        </div>
-      </section>
+      </div>
 
-      <section class="feed-wrap">
-        <div class="section-head reveal">
-          <span>entries</span>
-          <span id="entryCount">0</span>
-        </div>
-        <div id="entriesList" class="entries"></div>
-      </section>
+      <div id="feed" class="feed"></div>
     </section>
 
-    <section id="view-awards" class="view">
-      <div class="awards-top reveal">
-        <a href="#home" class="back-link" data-route="home">← back to notes</a>
-        <h2>awards</h2>
-        <p class="bio">눌러서 들어온 사람만 보는 나만의 시상식.</p>
+    <!-- 눌러야만 들어가는 awards 페이지 -->
+    <section id="page-awards" class="page">
+      <div class="awards-head">
+        <button type="button" class="back-btn" data-go="home">← room</button>
+        <h2 class="hand-title">awards</h2>
       </div>
-      <div id="awardsList" class="awards-grid"></div>
+      <div id="awards" class="awards"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <span>© yuniverse</span>
-    <button id="footerEditBtn" class="link-btn hidden" type="button">+ 새 기록 쓰기</button>
-  </footer>
+  <button id="writeBtn" class="fab hidden" type="button">+ 쓰기</button>
 
-  <dialog id="authDialog" class="dialog">
-    <form method="dialog" id="authForm" class="dialog-card">
-      <div class="dialog-head">
-        <h3>owner login</h3>
-        <button type="button" class="icon-close" data-close="authDialog">✕</button>
-      </div>
-      <p class="hint">방문자는 읽기만 가능해요. 본인 암호로 잠금을 푸세요.</p>
-      <label class="field">
-        <span>passcode</span>
-        <input type="password" id="passInput" autocomplete="current-password" required />
-      </label>
-      <div id="tokenBox" class="token-box hidden">
-        <label class="field">
-          <span>GitHub PAT (Contents R/W)</span>
-          <input type="password" id="patInput" placeholder="github_pat_..." />
-        </label>
-        <label class="field">
-          <span>owner / repo</span>
-          <input type="text" id="repoInput" value="yoonseoband1/yuniverse" />
-        </label>
-      </div>
-      <div class="dialog-actions">
-        <button type="submit" class="primary-btn">unlock</button>
-        <button type="button" id="logoutBtn" class="ghost-btn hidden">lock</button>
+  <!-- 로그인 모달 -->
+  <dialog id="loginModal" class="modal">
+    <form method="dialog" id="loginForm" class="modal-box">
+      <h3>owner login</h3>
+      <p class="modal-desc">암호를 넣으면 글쓰기·삭제가 열려요.</p>
+      <input type="password" id="passInput" placeholder="passcode" required />
+      <input type="password" id="patInput" placeholder="GitHub PAT (선택: 전체 반영용)" />
+      <div class="modal-row">
+        <button type="button" id="closeLogin" class="btn-sub">닫기</button>
+        <button type="submit" class="btn-main">입장</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="editorDialog" class="dialog">
-    <form id="editorForm" class="dialog-card">
-      <div class="dialog-head">
-        <h3 id="editorTitle">new note</h3>
-        <button type="button" class="icon-close" data-close="editorDialog">✕</button>
+  <!-- 글/어워드 작성 모달 -->
+  <dialog id="writeModal" class="modal">
+    <form id="writeForm" class="modal-box">
+      <h3>새 조각 남기기</h3>
+      <select id="kindInput">
+        <option value="entry">room 메모</option>
+        <option value="award">award 상장</option>
+      </select>
+      <input type="text" id="titleInput" placeholder="제목 / 상 이름" required />
+      <textarea id="bodyInput" rows="3" placeholder="한두 줄 메모..." required></textarea>
+      <div class="modal-row">
+        <button type="button" id="closeWrite" class="btn-sub">취소</button>
+        <button type="submit" class="btn-main">저장</button>
       </div>
-      <label class="field">
-        <span>type</span>
-        <select id="itemType">
-          <option value="entry">note (메인 기록)</option>
-          <option value="award">award (어워드 페이지)</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>title / badge</span>
-        <input type="text" id="itemTitle" required placeholder="예: 오늘의 핑구" />
-      </label>
-      <label class="field">
-        <span>date or year</span>
-        <input type="text" id="itemDate" placeholder="2026.12.11" />
-      </label>
-      <label class="field">
-        <span>image path (선택)</span>
-        <input type="text" id="itemImage" placeholder="cover.gif 또는 icons/penguin-192.png" />
-      </label>
-      <label class="field">
-        <span>body</span>
-        <textarea id="itemBody" rows="4" required placeholder="짧고 담백하게..."></textarea>
-      </label>
-      <div class="dialog-actions">
-        <button type="submit" class="primary-btn">save & publish</button>
-      </div>
-      <p id="saveStatus" class="status-text"></p>
+      <p id="msg" class="msg"></p>
     </form>
   </dialog>
 
