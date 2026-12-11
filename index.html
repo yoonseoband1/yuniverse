@@ -1,153 +1,137 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7dce9">
-  <meta name="description" content="A little universe filled with stories, hobbies and memories.">
-  <title>YUNIVERSE — My Little Universe</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/penguin-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YUNIVERSE</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+KR:wght@400;600&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home"><img src="icons/penguin-192.png" alt="" width="34" height="34"> YUNIVERSE</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-mark">YUNIVERSE</span>
+      <span class="intro-sub">pink tape loading</span>
+    </div>
+  </div>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#home" class="brand" data-route="home">yuniverse</a>
+    <nav class="nav">
+      <a href="#home" class="nav-link active" data-route="home">notes</a>
+      <a href="#awards" class="nav-link" data-route="awards">awards</a>
+      <button id="authTrigger" class="ghost-btn" type="button">owner</button>
+    </nav>
   </header>
 
-  <nav class="nav" id="nav">
-    <a href="#about">ABOUT</a><a href="#history">HISTORY</a><a href="#awards">AWARDS</a>
-    <a href="#turtle">TURTLE</a><a href="#love">LOVE</a><a href="#comment">COMMENT</a>
-    <a href="#game">GAME LOG</a><a href="#seventeen">SEVENTEEN</a><a href="#travel">TRAVEL</a>
-    <a href="#guestbook">GUESTBOOK</a><a href="#app">APP GUIDE</a>
-  </nav>
+  <main id="app" class="container">
+    <section id="view-home" class="view active">
+      <section class="cover reveal">
+        <div class="cover-frame">
+          <img id="coverImg" src="cover.gif" alt="헤드셋을 낀 펭귄 표지" />
+          <span class="tape">issue 01</span>
+        </div>
+        <div class="cover-meta">
+          <p class="eyebrow">personal archive</p>
+          <h1 id="siteTitle">my little pink room</h1>
+          <p id="siteBio" class="bio">조용히 기록하는 조각들. 아무도 안 재촉하는 나만의 방.</p>
+        </div>
+      </section>
 
-  <main id="home">
-    <section class="hero">
-      <div class="hero-penguin"><img src="icons/penguin-512.png" alt="핑크 펭귄 YUNIVERSE 아이콘"></div>
-      <p class="eyebrow">WELCOME TO MY WORLD</p>
-      <h1>MY LITTLE<br><span>YUNIVERSE</span></h1>
-      <p class="hero-copy">A little universe filled with my stories.</p>
-      <a class="button" href="#about">EXPLORE MY WORLD ✧</a>
-      <p class="sparkles">✧　♡　✧</p>
+      <section class="feed-wrap">
+        <div class="section-head reveal">
+          <span>entries</span>
+          <span id="entryCount">0</span>
+        </div>
+        <div id="entriesList" class="entries"></div>
+      </section>
     </section>
 
-    <section class="section" id="about">
-      <p class="eyebrow">01 · INTRODUCTION</p><h2>ABOUT ME ♡</h2>
-      <article class="paper">
-        <h3>Hello, I'm Yunseo!</h3>
-        <p>Welcome to my little universe.</p>
-        <p>이곳은 나의 일상과 취미, 소중한 순간들을 기록하는 작은 공간이야.</p>
-        <p class="muted">MY WORLD, MY STORY.</p>
-      </article>
-    </section>
-
-    <section class="section" id="history">
-      <p class="eyebrow">02 · MY JOURNEY</p><h2>MY HISTORY</h2>
-      <div class="paper"><div id="historyList" class="entries"></div></div>
-      <form class="paper entry-form" id="historyForm">
-        <label>연도<input name="year" placeholder="예: 2026" required maxlength="4"></label>
-        <label>기억하고 싶은 일<input name="text" placeholder="나의 소중한 순간" required maxlength="160"></label>
-        <button class="button" type="submit">기록 추가</button>
-      </form>
-    </section>
-
-    <section class="section" id="awards">
-      <p class="eyebrow">03 · ACHIEVEMENTS</p><h2>AWARDS ✧</h2>
-      <div class="paper"><div id="awardList" class="entries"></div></div>
-      <form class="paper entry-form" id="awardForm">
-        <label>수상명<input name="name" placeholder="상 이름" required maxlength="120"></label>
-        <label>연도<input name="date" placeholder="예: 2026" required maxlength="30"></label>
-        <button class="button" type="submit">수상 기록 추가</button>
-      </form>
-    </section>
-
-    <section class="section" id="turtle">
-      <p class="eyebrow">04 · MY PET</p><h2>MY TURTLE 🐢</h2>
-      <article class="paper"><p>우리 거북이의 귀여운 순간과 일상을 모아두는 곳.</p><div id="turtleList" class="entries"></div></article>
-      <form class="paper entry-form" id="turtleForm">
-        <label>오늘의 거북이 일기<textarea name="text" placeholder="오늘은 어떤 일이 있었을까?" required maxlength="500"></textarea></label>
-        <button class="button" type="submit">일기 추가</button>
-      </form>
-    </section>
-
-    <section class="section" id="love">
-      <p class="eyebrow">05 · PRIVATE ARCHIVE</p><h2>LOVE STORY ♡</h2>
-      <article class="paper">
-        <span class="tag">PRIVATE NOTE</span>
-        <p>소중한 추억을 기록할 자리야.</p>
-        <p class="muted">현재 이 사이트는 공개 정적 사이트야. 실제 비공개 보관함이 아니므로 개인적인 내용은 여기에 입력하지 말아 줘.</p>
-      </article>
-    </section>
-
-    <section class="section" id="comment">
-      <p class="eyebrow">06 · ABOUT MYSELF</p><h2>MY COMMENT</h2>
-      <article class="paper"><p>내가 생각하는 나를 기록해 보자. 이 메모는 현재 사용 중인 브라우저에만 저장돼.</p>
-        <label for="myComment">나에 대한 이야기</label>
-        <textarea id="myComment" placeholder="나는 이런 사람!"></textarea>
-        <button class="button" id="saveComment" type="button">메모 저장</button>
-      </article>
-    </section>
-
-    <section class="section" id="game">
-      <p class="eyebrow">07 · GAME RECORD</p><h2>GAME LOG 🎮</h2>
-      <div class="paper"><div id="gameList" class="entries"></div></div>
-      <form class="paper entry-form" id="gameForm">
-        <label>게임 이름<input name="name" placeholder="게임 이름" required maxlength="80"></label>
-        <label>기록 / 메모<input name="record" placeholder="기록이나 메모" required maxlength="180"></label>
-        <button class="button" type="submit">게임 기록 추가</button>
-      </form>
-    </section>
-
-    <section class="section" id="seventeen">
-      <p class="eyebrow">08 · MY FAVORITE</p><h2>SEVENTEEN 💎</h2>
-      <article class="paper"><p>좋아하는 무대, 앨범, 공연과 팬 활동의 추억을 기록하는 공간.</p>
-        <p class="muted">나만의 CARAT archive ✧</p></article>
-    </section>
-
-    <section class="section" id="travel">
-      <p class="eyebrow">09 · MY JOURNEY</p><h2>WORLD TRAVEL ✈</h2>
-      <div class="paper"><div id="travelList" class="entries"></div></div>
-      <form class="paper entry-form" id="travelForm">
-        <label>나라 또는 도시<input name="place" placeholder="여행지" required maxlength="80"></label>
-        <label>여행 메모<input name="memo" placeholder="기억하고 싶은 일" required maxlength="180"></label>
-        <button class="button" type="submit">여행 기록 추가</button>
-      </form>
-      <p class="muted small">실시간 위치나 정확한 여행 날짜 등은 공개 기록에 올리지 않는 걸 추천해.</p>
-    </section>
-
-    <section class="section" id="guestbook">
-      <p class="eyebrow">10 · VISITORS</p><h2>GUESTBOOK ♡</h2>
-      <article class="paper"><p>방문자에게 남길 안내: 안녕! YUNIVERSE에 놀러 와줘서 고마워.</p>
-        <p class="muted">현재 버전의 방명록은 이 기기의 브라우저에만 저장돼. 모든 방문자에게 공유되는 방명록은 서버 연결 후 추가할 수 있어.</p>
-      </article>
-      <div class="paper"><div id="guestList" class="entries"></div></div>
-      <form class="paper entry-form" id="guestForm">
-        <label>닉네임<input name="name" placeholder="닉네임" required maxlength="24"></label>
-        <label>메시지<textarea name="message" placeholder="따뜻한 메시지를 남겨줘!" required maxlength="300"></textarea></label>
-        <button class="button" type="submit">메시지 남기기</button>
-      </form>
-    </section>
-
-    <section class="section" id="app">
-      <p class="eyebrow">11 · TAKE ME WITH YOU</p><h2>APP GUIDE 📱</h2>
-      <article class="paper">
-        <h3>🍎 iPhone / iPad</h3>
-        <ol><li>Safari에서 YUNIVERSE 사이트 열기</li><li>공유 버튼 누르기</li><li>‘홈 화면에 추가’ 선택하기</li><li>이름을 YUNIVERSE로 확인하고 ‘추가’ 누르기</li></ol>
-      </article>
-      <article class="paper">
-        <h3>🤖 Android</h3>
-        <ol><li>Chrome에서 YUNIVERSE 사이트 열기</li><li>오른쪽 위 점 세 개 메뉴 누르기</li><li>‘앱 설치’ 또는 ‘홈 화면에 추가’ 선택하기</li><li>화면 안내에 따라 설치하기</li></ol>
-      </article>
-      <p class="muted small">설치 메뉴는 브라우저·기기 버전에 따라 다를 수 있어. 사이트는 HTTPS 주소로 배포되어야 해.</p>
-      <button class="button" id="installButton" type="button" hidden>YUNIVERSE 설치하기</button>
-      <p id="installMessage" class="muted small" aria-live="polite"></p>
+    <section id="view-awards" class="view">
+      <div class="awards-top reveal">
+        <a href="#home" class="back-link" data-route="home">← back to notes</a>
+        <h2>awards</h2>
+        <p class="bio">눌러서 들어온 사람만 보는 나만의 시상식.</p>
+      </div>
+      <div id="awardsList" class="awards-grid"></div>
     </section>
   </main>
 
-  <footer><img src="icons/penguin-192.png" alt="" width="42" height="42"><p>MADE WITH ♡ BY YUNIVERSE</p><p class="muted small">© 2026 YUNIVERSE</p></footer>
-  <script src="script.js"></script>
+  <footer class="site-footer">
+    <span>© yuniverse</span>
+    <button id="footerEditBtn" class="link-btn hidden" type="button">+ 새 기록 쓰기</button>
+  </footer>
+
+  <dialog id="authDialog" class="dialog">
+    <form method="dialog" id="authForm" class="dialog-card">
+      <div class="dialog-head">
+        <h3>owner login</h3>
+        <button type="button" class="icon-close" data-close="authDialog">✕</button>
+      </div>
+      <p class="hint">방문자는 읽기만 가능해요. 본인 암호로 잠금을 푸세요.</p>
+      <label class="field">
+        <span>passcode</span>
+        <input type="password" id="passInput" autocomplete="current-password" required />
+      </label>
+      <div id="tokenBox" class="token-box hidden">
+        <label class="field">
+          <span>GitHub PAT (Contents R/W)</span>
+          <input type="password" id="patInput" placeholder="github_pat_..." />
+        </label>
+        <label class="field">
+          <span>owner / repo</span>
+          <input type="text" id="repoInput" value="yoonseoband1/yuniverse" />
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" class="primary-btn">unlock</button>
+        <button type="button" id="logoutBtn" class="ghost-btn hidden">lock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="editorDialog" class="dialog">
+    <form id="editorForm" class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="editorTitle">new note</h3>
+        <button type="button" class="icon-close" data-close="editorDialog">✕</button>
+      </div>
+      <label class="field">
+        <span>type</span>
+        <select id="itemType">
+          <option value="entry">note (메인 기록)</option>
+          <option value="award">award (어워드 페이지)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>title / badge</span>
+        <input type="text" id="itemTitle" required placeholder="예: 오늘의 핑구" />
+      </label>
+      <label class="field">
+        <span>date or year</span>
+        <input type="text" id="itemDate" placeholder="2026.12.11" />
+      </label>
+      <label class="field">
+        <span>image path (선택)</span>
+        <input type="text" id="itemImage" placeholder="cover.gif 또는 icons/penguin-192.png" />
+      </label>
+      <label class="field">
+        <span>body</span>
+        <textarea id="itemBody" rows="4" required placeholder="짧고 담백하게..."></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" class="primary-btn">save & publish</button>
+      </div>
+      <p id="saveStatus" class="status-text"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
